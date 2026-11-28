@@ -51,18 +51,18 @@ export default function Hero() {
                 </div>
 
                 {/* PROFILE IMAGE */}
-                <div className="order-1 mx-auto w-full max-w-sm lg:order-2 lg:max-w-none">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-[#e7e5de]">
+                <figure className="order-1 mx-auto w-full max-w-[30rem] lg:order-2 lg:ml-auto">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#e7e5de]">
                         <Image
-                                    loading="eager"
-                                    src={profileImage}
-                                    alt="Harnish Prajapati"
-                                    fill
-                                    sizes="(max-width: 768px) 90vw, 40vw"
-                                    className="object-cover"
+                            loading="eager"
+                            src={profileImage}
+                            alt="Portrait of Harnish Prajapati"
+                            fill
+                            sizes="(max-width: 768px) 90vw, 40vw"
+                            className="object-cover object-center"
                         />
                     </div>
-                </div>
+                </figure>
             </div>
         </section>
     );

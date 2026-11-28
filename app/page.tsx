@@ -1,4 +1,3 @@
-import Experience from "@/components/experience";
 import  Navbar  from "@/components/navbar";
 import About from "@/components/about";
 import Career from "@/components/career";
@@ -20,8 +19,6 @@ export default function Home() {
         <About />
 
         <Career />
-
-        <Experience />
 
         <Skills />
 

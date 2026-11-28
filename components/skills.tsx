@@ -62,7 +62,7 @@ export default function Skills() {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-semibold text-white">
+                    <h3 className="font-semibold text-[#20231f]">
                       {category.name}
                     </h3>
 
