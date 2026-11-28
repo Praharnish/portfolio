@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050816;
-  --foreground: #f8fafc;
+  --background: #f5f4ef;
+  --foreground: #20231f;
+  --muted: #656962;
+  --accent: #ad4f37;
+  --line: #deded7;
 }
 
 @theme inline {
@@ -19,11 +22,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top, rgba(124, 58, 237, 0.15), transparent 30%),
-    linear-gradient(180deg, #020617 0%, #050816 100%);
+  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
 }
 
 a {
@@ -35,6 +36,6 @@ a {
 }
 
 ::selection {
-  background: rgba(168, 85, 247, 0.4);
-  color: white;
+  background: #e8c8bc;
+  color: var(--foreground);
 }

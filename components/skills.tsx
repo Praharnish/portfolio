@@ -24,33 +24,33 @@ const categoryIcons: Record<SkillCategoryIcon, LucideIcon> = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="mt-20 scroll-mt-24 space-y-6">
+    <section id="skills" className="scroll-mt-24 border-t border-[#deded7] py-16 md:py-20">
       <header className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ad4f37] sm:text-sm">
           {skills.label}
         </p>
 
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#20231f] sm:text-4xl">
           {skills.title}
         </h2>
 
-        <p className="mt-3 text-base leading-7 text-slate-300 sm:text-lg">
+        <p className="mt-3 max-w-2xl text-base leading-7 text-[#656962] sm:text-lg">
           {skills.description}
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-x-10 md:grid-cols-2">
         {skills.categories.map((category) => {
           const Icon = categoryIcons[category.icon];
 
           return (
             <div
               key={category.id}
-              className="group h-full rounded-2xl border border-slate-700/70 bg-slate-950/40 p-5 text-left transition hover:border-violet-400/50 hover:bg-slate-900/80"
+              className="h-full border-t border-[#deded7] py-6"
             >
               <div className="flex items-start gap-4">
                 <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center border"
                   style={{
                     color: category.accentColor,
                     borderColor: `${category.accentColor}80`,
@@ -66,12 +66,12 @@ export default function Skills() {
                       {category.name}
                     </h3>
 
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-[#81857e]">
                       {category.skills.length} technologies
                     </span>
                   </div>
 
-                  <p className="mt-1 text-sm leading-6 text-slate-400">
+                  <p className="mt-1 text-sm leading-6 text-[#656962]">
                     {category.description}
                   </p>
                 </div>
@@ -81,7 +81,7 @@ export default function Skills() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill.id}
-                    className="rounded-full border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200"
+                    className="border border-[#deded7] px-2.5 py-1 text-xs font-medium text-[#555a54]"
                   >
                     {skill.name}
                   </span>

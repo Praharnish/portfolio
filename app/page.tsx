@@ -11,9 +11,8 @@ import Footer from "@/components/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#050816] text-slate-100">
-      <main className="mx-auto max-w-6xl px-6 py-8 md:px-10 lg:px-12">
-
+    <div className="min-h-screen">
+      <main className="mx-auto max-w-7xl px-6 pb-24 md:px-10 lg:px-16">
         <Navbar />
 
         <Hero />

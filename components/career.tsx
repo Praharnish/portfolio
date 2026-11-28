@@ -2,32 +2,32 @@ import { career } from "@/data/career";
 
 export default function Career() {
     return (
-        <section id="career" className="scroll-mt-24 mt-16">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-300">
+        <section id="career" className="scroll-mt-24 border-t border-[#deded7] py-16 md:py-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ad4f37] sm:text-sm">
             {career.label}
         </p>
 
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white">
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#20231f] sm:text-4xl">
             {career.title}
         </h2>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {career.items.map((item) => (
+        <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+            {career.items.map((item, index) => (
             <div
                 key={item.title}
-                className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
+                className="border-t border-[#deded7] pt-5"
             >
                 <div
-                className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl ${item.iconStyle} text-xl`}
+                className="mb-5 text-xs font-medium uppercase tracking-[0.15em] text-[#ad4f37]"
                 >
-                {item.icon}
+                {String(index + 1).padStart(2, "0")}
                 </div>
 
-                <h3 className="text-xl font-semibold text-white">
+                <h3 className="text-lg font-semibold text-[#20231f]">
                 {item.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-slate-300">
+                <p className="mt-3 text-sm leading-7 text-[#656962]">
                 {item.description}
                 </p>
             </div>

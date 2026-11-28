@@ -50,8 +50,8 @@ export default function Footer() {
   }
 
   return (
-    <footer className="mt-20 border-t border-white/10 bg-[#050816]">
-      <div className="mx-auto max-w-6xl px-6 py-10 md:px-10 lg:px-12">
+    <footer className="border-t border-[#deded7]">
+      <div className="mx-auto max-w-7xl px-6 py-10 md:px-10 lg:px-16">
         {/* Main footer content */}
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           {/* Brand */}
@@ -60,12 +60,12 @@ export default function Footer() {
                 type="button"
                 onClick={() => scrollToSection()}
                 aria-label="Scroll to top"
-                className="inline-block text-xl font-bold tracking-tight text-white transition hover:text-violet-300"
+                className="inline-block text-xl font-semibold tracking-tight text-[#20231f] transition hover:text-[#ad4f37]"
             >
-              Harnish Prajapati<span className="text-violet-400">.</span>
+              Harnish Prajapati<span className="text-[#ad4f37]">.</span>
             </button>
 
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-[#656962]">
               Software developer passionate about building useful applications,
               exploring new technologies, and turning ideas into reality.
             </p>
@@ -73,7 +73,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <nav aria-label="Footer navigation">
-            <p className="mb-3 text-sm font-semibold text-white">
+            <p className="mb-3 text-sm font-semibold text-[#20231f]">
               Quick Links
             </p>
 
@@ -83,7 +83,7 @@ export default function Footer() {
                 <button
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    className="text-sm text-slate-400 transition hover:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:rounded-sm"
+                    className="text-sm text-[#656962] transition hover:text-[#ad4f37] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ad4f37]"
                 >
                     {item.label}
                 </button>
@@ -94,7 +94,7 @@ export default function Footer() {
 
           {/* Social links */}
           <div>
-            <p className="mb-3 text-sm font-semibold text-white">
+            <p className="mb-3 text-sm font-semibold text-[#20231f]">
               Connect
             </p>
 
@@ -105,7 +105,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="rounded-xl border border-white/10 p-3 text-slate-400 transition hover:border-violet-400/50 hover:text-white"
+                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
               >
                 <Image
                 src="/icons/github.svg"
@@ -113,7 +113,7 @@ export default function Footer() {
                 aria-hidden="true"
                 width={18}
                 height={18}
-                className="invert"
+                className="opacity-70"
                 />  
               </a>
 
@@ -123,7 +123,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="rounded-xl border border-white/10 p-3 text-slate-400 transition hover:border-violet-400/50 hover:text-white"
+                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
               >
 
                 <Image
@@ -132,7 +132,7 @@ export default function Footer() {
                 aria-hidden="true"
                 width={18}
                 height={18}
-                className="invert"
+                className="opacity-70"
                 />
               </a>
 
@@ -140,7 +140,7 @@ export default function Footer() {
               <a
                 href={`mailto:${portfolio.contact.email}`}
                 aria-label="Send email"
-                className="rounded-xl border border-white/10 p-3 text-slate-400 transition hover:border-violet-400/50 hover:text-white"
+                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
               >
                 <Image
                 src="/icons/mail.svg"
@@ -148,7 +148,7 @@ export default function Footer() {
                 aria-hidden="true"
                 width={18}
                 height={18}
-                className="invert"
+                className="opacity-70"
                 />
               </a>
 
@@ -157,7 +157,7 @@ export default function Footer() {
                 href="/resume.pdf"
                 download="Harnish-Prajapati-Resume.pdf"
                 aria-label="Download resume"
-                className="rounded-xl border border-white/10 p-3 text-slate-400 transition hover:border-violet-400/50 hover:text-white"
+                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
               >
                 <Image
                   src="/icons/resume.svg"
@@ -165,7 +165,7 @@ export default function Footer() {
                   aria-hidden="true"
                   width={18}
                   height={18}
-                  className="invert"
+                  className="opacity-70"
                 />
               </a>
             </div>
@@ -173,14 +173,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-[#deded7] pt-6 text-sm text-[#777b74] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} Harnish Prajapati. All rights reserved.
           </p>
 
           <p>
             Designed & built with{" "}
-            <span className="font-medium text-violet-300">
+            <span className="font-medium text-[#20231f]">
               Next.js
             </span>
             {" "}and passion.
@@ -190,7 +190,7 @@ export default function Footer() {
             type="button"
             onClick={() => scrollToSection()}
             aria-label="Back to top"
-            className="inline-flex w-fit items-center gap-2 transition hover:text-violet-300"
+            className="inline-flex w-fit items-center gap-2 transition hover:text-[#ad4f37]"
             >
             Back to top
             <ArrowUp size={16} />

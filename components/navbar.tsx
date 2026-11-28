@@ -11,26 +11,23 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-4 z-50 mb-10 flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-5 py-3 shadow-[0_0_30px_rgba(128,90,213,0.15)] backdrop-blur-xl">
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Scroll to top"
-        className="text-lg font-semibold tracking-[0.15em] text-white"
+    <header className="sticky top-0 z-50 mb-12 flex min-h-20 items-center justify-between gap-6 border-b border-[#deded7] bg-[#f5f4ef]/95 py-4 backdrop-blur-sm">
+      <span
+        className="shrink-0 text-sm font-semibold tracking-[0.08em] text-[#20231f] sm:text-base"
       >
         HARNISH PRAJAPATI
-      </button>
+      </span>
 
       <nav
         aria-label="Main navigation"
-        className="hidden items-center gap-6 text-sm text-slate-300 md:flex"
+        className="hidden items-center gap-5 text-xs text-[#656962] sm:flex sm:max-w-[65%] sm:gap-7 sm:text-sm"
       >
         {navigation.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => scrollToSection(item.id)}
-            className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:rounded-sm"
+            className="whitespace-nowrap transition hover:text-[#ad4f37] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ad4f37]"
           >
             {item.label}
           </button>

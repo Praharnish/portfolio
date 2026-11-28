@@ -1,11 +1,9 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { projects } from "@/data/projects";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export default async function ProjectPage({
@@ -14,27 +12,22 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-
-  const project = projects.find(
-    (project) => project.slug === slug
-  );
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     return (
-      <main className="min-h-screen bg-[#050816] text-slate-100">
-        <div className="mx-auto max-w-5xl px-6 py-12 md:px-10">
+      <main className="min-h-screen px-6 py-12 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-5xl">
           <Link
             href="/#projects"
-            className="text-sm text-violet-300 transition hover:text-violet-200"
+            className="text-sm text-[#656962] transition hover:text-[#ad4f37]"
           >
-            ← Back to Projects
+            ← Back to projects
           </Link>
-
-          <h1 className="mt-8 text-4xl font-black text-white md:text-6xl">
-            Project Not Found
+          <h1 className="mt-12 text-4xl font-semibold tracking-tight text-[#20231f] md:text-6xl">
+            Project not found
           </h1>
-
-          <p className="mt-4 max-w-xl text-lg text-slate-400">
+          <p className="mt-4 max-w-xl leading-7 text-[#656962]">
             The project you are looking for does not exist or may have been
             moved.
           </p>
@@ -44,203 +37,129 @@ export default async function ProjectPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#050816] text-slate-100">
-      <div className="mx-auto max-w-5xl px-6 py-12 md:px-10">
-
-        {/* BACK */}
+    <main className="min-h-screen px-6 py-8 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-5xl">
         <Link
           href="/#projects"
-          className="text-sm text-violet-300 transition hover:text-violet-200"
+          className="text-sm text-[#656962] transition hover:text-[#ad4f37]"
         >
-          ← Back to Home
+          ← Back to projects
         </Link>
 
-        {/* HEADER */}
-        <header className="mt-10">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-300">
+        <header className="border-b border-[#deded7] pb-10 pt-16 md:pt-24">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#ad4f37]">
               {project.category}
             </p>
-
-            <span className="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-medium text-violet-300">
-              {project.date}
-            </span>
+            <span className="text-sm text-[#777b74]">{project.date}</span>
           </div>
-
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-white md:text-6xl">
+          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#20231f] sm:text-5xl md:text-6xl">
             {project.title}
           </h1>
         </header>
 
-        {/* PROJECT IMAGE */}
         {project.image && (
-          <section className="mt-10">
-            <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-[0_20px_60px_rgba(15,23,42,0.5)]">
-              <Image
-                loading="lazy"
-                src={project.image}
-                alt={`${project.title} project preview`}
-                fill
-                sizes="(max-width: 768px) 100vw, 1024px"
-                className="object-cover"
-              />
-            </div>
-          </section>
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden bg-[#e7e5de]">
+            <Image
+              src={project.image}
+              alt={`${project.title} project preview`}
+              fill
+              sizes="(max-width: 768px) 100vw, 1024px"
+              className="object-cover"
+            />
+          </div>
         )}
 
-        {/* PROJECT OVERVIEW */}
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold text-white">
-            Project Overview
+        <section className="grid gap-8 border-b border-[#deded7] py-10 md:grid-cols-[0.55fr_1.45fr] md:gap-16 md:py-14">
+          <h2 className="text-lg font-semibold text-[#20231f]">
+            Project overview
           </h2>
+          <ul className="space-y-4 text-base leading-8 text-[#555a54]">
+            {project.description.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
 
-          <ul className="mt-5 space-y-4 text-lg leading-8 text-slate-300">
-            {project.description.map((item, index) => (
+        <section className="grid gap-8 border-b border-[#deded7] py-10 md:grid-cols-[0.55fr_1.45fr] md:gap-16 md:py-14">
+          <h2 className="text-lg font-semibold text-[#20231f]">
+            Key highlights
+          </h2>
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {project.highlights.map((highlight) => (
               <li
-                key={index}
-                className="relative pl-7"
+                key={highlight}
+                className="border-t border-[#deded7] py-3 text-sm leading-6 text-[#555a54]"
               >
-                <span className="absolute left-0 top-3 h-2 w-2 rounded-full bg-violet-400" />
-                {item}
+                {highlight}
               </li>
             ))}
           </ul>
         </section>
 
-        {/* HIGHLIGHTS */}
-        <section className="mt-14">
-          <h2 className="text-2xl font-bold text-white">
-            Key Highlights
-          </h2>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-            {project.highlights.map((highlight) => (
-              <div
-                key={highlight}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm"
-              >
-                <div className="mb-3 h-2 w-10 rounded-full bg-violet-500" />
-
-                <p className="text-sm font-medium leading-6 text-slate-200">
-                  {highlight}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* TECHNOLOGIES */}
-        <section className="mt-14">
-          <h2 className="text-2xl font-bold text-white">
+        <section className="grid gap-8 border-b border-[#deded7] py-10 md:grid-cols-[0.55fr_1.45fr] md:gap-16 md:py-14">
+          <h2 className="text-lg font-semibold text-[#20231f]">
             Technologies
           </h2>
-
-          <div className="mt-6 flex flex-wrap gap-3">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {project.technologies.map((technology) => (
-              <span
-                key={technology}
-                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-violet-400/40 hover:bg-violet-500/10"
-              >
+              <li key={technology} className="text-sm text-[#656962]">
                 {technology}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        {/* PROJECT WEBSITE */}
-        {project.website && (
-          <section className="mt-14">
-            <h2 className="text-2xl font-bold text-white">
-              Live Project
-            </h2>
-
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-lg font-semibold text-white">
-                    Explore the live application
-                  </p>
-
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-                    Visit the deployed project to explore its features
-                    and user experience.
-                  </p>
-                </div>
-
+        {(project.website || project.repository) && (
+          <section className="grid gap-8 border-b border-[#deded7] py-10 md:grid-cols-[0.55fr_1.45fr] md:gap-16 md:py-14">
+            <h2 className="text-lg font-semibold text-[#20231f]">Links</h2>
+            <div className="flex flex-wrap gap-x-8 gap-y-3">
+              {project.website && (
                 <a
                   href={project.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:border-cyan-300/50 hover:bg-cyan-500/20 hover:text-white"
+                  className="text-sm font-medium text-[#ad4f37] underline decoration-[#ad4f37]/40 underline-offset-4 hover:decoration-[#ad4f37]"
                 >
-                  Visit Website
-                  <span className="ml-2">↗</span>
+                  Live project ↗
                 </a>
-              </div>
+              )}
+              {project.repository && (
+                <a
+                  href={project.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-[#ad4f37] underline decoration-[#ad4f37]/40 underline-offset-4 hover:decoration-[#ad4f37]"
+                >
+                  Source code ↗
+                </a>
+              )}
             </div>
           </section>
         )}
 
-        {/* PROJECT REPOSITORY */}
-        {project.repository &&
-          project.repository !== null && (
-            <section className="mt-14">
-              <h2 className="text-2xl font-bold text-white">
-                Project Repository
-              </h2>
-
-              <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="text-lg font-semibold text-white">
-                      View the source code
-                    </p>
-
-                    <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-                      Explore the source code, project structure, documentation,
-                      and implementation details on the project&apos;s repository.
-                    </p>
-                  </div>
-
-                  <a
-                    href={project.repository}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center justify-center rounded-full border border-violet-400/30 bg-violet-500/10 px-5 py-3 text-sm font-semibold text-violet-200 transition hover:border-violet-300/50 hover:bg-violet-500/20 hover:text-white"
-                  >
-                    View
-                    <span className="ml-2">↗</span>
-                  </a>
-                </div>
-              </div>
-            </section>
-          )}
-
-        {/* CAREER CONNECTION */}
-        <section className="mt-14 rounded-3xl border border-violet-400/20 bg-gradient-to-r from-violet-500/10 via-slate-900 to-cyan-500/10 p-6 md:p-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-300">
-            What This Project Demonstrates
-          </p>
-
-          <h2 className="mt-3 text-2xl font-bold text-white">
-            {project.careerConnection.title}
+        <section className="grid gap-8 py-10 md:grid-cols-[0.55fr_1.45fr] md:gap-16 md:py-14">
+          <h2 className="text-lg font-semibold text-[#20231f]">
+            What this project demonstrates
           </h2>
-
-          <p className="mt-4 max-w-3xl leading-8 text-slate-300">
-            {project.careerConnection.description}
-          </p>
+          <div>
+            <h3 className="text-xl font-semibold text-[#20231f]">
+              {project.careerConnection.title}
+            </h3>
+            <p className="mt-3 leading-7 text-[#656962]">
+              {project.careerConnection.description}
+            </p>
+          </div>
         </section>
 
-        {/* BOTTOM NAVIGATION */}
-        <div className="mt-12 border-t border-white/10 pt-8">
+        <div className="border-t border-[#deded7] py-8">
           <Link
             href="/projects"
-            className="inline-flex rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-violet-400/40 hover:bg-white/10"
+            className="text-sm font-medium text-[#20231f] underline decoration-[#ad4f37]/50 underline-offset-4 transition hover:text-[#ad4f37]"
           >
-            ← View All Projects
+            ← All projects
           </Link>
         </div>
-
       </div>
     </main>
   );

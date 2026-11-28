@@ -3,101 +3,80 @@ import Link from "next/link";
 import { projects } from "@/data/projects";
 
 export default function AllProjectsPage() {
-    return (
-        <main className="min-h-screen bg-[#050816] px-6 pb-20 pt-32 text-slate-100 md:px-10">
-            <div className="mx-auto max-w-7xl">
-                <Link
-                    href="/"
-                    className="text-sm font-medium text-violet-300 transition hover:text-violet-200"
-                >
-                    ← Back to Home
-                </Link>
+  return (
+    <main className="min-h-screen px-6 pb-20 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-7xl">
+        <Link
+          href="/"
+          className="inline-block pt-8 text-sm text-[#656962] transition hover:text-[#ad4f37]"
+        >
+          ← Back to home
+        </Link>
 
-                <header className="mt-8">
-                    <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-300">
-                        Portfolio
-                    </p>
+        <header className="max-w-3xl border-b border-[#deded7] pb-10 pt-16 md:pt-24">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ad4f37] sm:text-sm">
+            Selected work
+          </p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.045em] text-[#20231f] sm:text-5xl md:text-6xl">
+            Projects
+          </h1>
+          <p className="mt-5 max-w-2xl leading-7 text-[#656962]">
+            A selection of applications and experiments across web development,
+            APIs, databases, and game development.
+          </p>
+          <p className="mt-4 text-sm text-[#777b74]">
+            {projects.length} projects
+          </p>
+        </header>
 
-                    <h1 className="mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl">
-                        All Projects
-                    </h1>
+        <div className="mx-auto max-w-5xl">
+          {projects.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/projects/${project.slug}`}
+              className="group grid gap-6 border-b border-[#deded7] py-8 transition hover:border-[#ad4f37] sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-center sm:gap-10 sm:py-10"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#e7e5de]">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center px-6 text-center text-xs font-medium uppercase tracking-[0.16em] text-[#656962]">
+                    {project.category}
+                  </div>
+                )}
+              </div>
 
-                    <p className="mt-4 max-w-2xl leading-7 text-slate-400">
-                        Explore my projects, including full-stack applications,
-                        REST APIs, database systems, and software development
-                        experiments.
-                    </p>
-
-                    <p className="mt-4 text-sm text-slate-500">
-                        {projects.length} projects
-                    </p>
-                </header>
-
-                <div className="mt-10 flex flex-col gap-6 mx-auto max-w-5xl px-6 py-12 md:px-10">
-                    {projects.map((project) => (
-                        <Link
-                            key={project.slug}
-                            href={`/projects/${project.slug}`}
-                            className="group block w-full overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-[0_20px_45px_rgba(15,23,42,0.4)] transition hover:-translate-y-1 hover:border-violet-400/30"
-                        >
-                            {/* Project Image */}
-                            <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-[0_20px_60px_rgba(15,23,42,0.5)]">
-                                {project.image ? (
-                                    <Image
-                                        loading="eager"
-                                        src={project.image}
-                                        alt={project.title}
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, 1024px"
-                                        className="object-cover"
-                                    />
-                                ) : (
-                                    <div
-                                    className={`flex h-full items-center justify-center bg-gradient-to-r ${project.accent}`}
-                                    >
-                                        <div className="text-center">
-                                            <div className="text-5xl font-black text-white/90">
-                                                {project.title.charAt(0)}
-                                            </div>
-
-                                            <p className="mt-1 text-xl font-medium uppercase tracking-[0.2em] text-white/70">
-                                                Project
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Project Details */}
-                            <div className="p-6">
-                                <div className="flex flex-wrap items-start justify-between gap-3">
-                                    <h2 className="text-xl font-semibold text-white">
-                                        {project.title}
-                                    </h2>
-
-                                    {project.date && (
-                                        <span className="shrink-0 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs text-violet-300">
-                                            {project.date}
-                                        </span>
-                                    )}
-                                </div>
-
-                                <p className="mt-2 text-sm font-medium text-slate-400">
-                                    {project.category}
-                                </p>
-
-                                <p className="mt-3 leading-7 text-slate-300">
-                                    {project.summary}
-                                </p>
-
-                                <p className="mt-5 text-sm font-medium text-violet-300">
-                                    View project →
-                                </p>
-                            </div>
-                        </Link>
-                    ))}
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#ad4f37]">
+                  {project.category}
+                </p>
+                <div className="mt-2 flex items-baseline justify-between gap-4">
+                  <h2 className="text-xl font-semibold tracking-tight text-[#20231f] sm:text-2xl">
+                    {project.title}
+                  </h2>
+                  {project.date && (
+                    <span className="shrink-0 text-xs text-[#777b74]">
+                      {project.date}
+                    </span>
+                  )}
                 </div>
-            </div>
-        </main>
-    );
+                <p className="mt-3 text-sm leading-7 text-[#656962]">
+                  {project.summary}
+                </p>
+                <p className="mt-5 text-sm font-medium text-[#20231f]">
+                  View project <span aria-hidden="true">↗</span>
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
 }

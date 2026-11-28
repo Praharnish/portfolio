@@ -5,29 +5,29 @@ import { projects } from "@/data/projects";
 export default function Projects() {
 
     return(
-        <section id="projects" className="scroll-mt-24 mt-16">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-300">
+        <section id="projects" className="scroll-mt-24 border-t border-[#deded7] py-16 md:py-20">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ad4f37] sm:text-sm">
                 Projects
             </p>
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#20231f] sm:text-4xl">
                 Things I’ve built
             </h2>
 
-            <p className="mt-3 max-w-2xl text-slate-400">
+            <p className="mt-3 max-w-2xl leading-7 text-[#656962]">
                 A selection of projects that represent my experience with
                 full-stack development, APIs, databases, authentication,
                 application design, and modern frontend technologies.
             </p>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-8 grid gap-8 md:grid-cols-3">
                 {projects.slice(0, 3).map((project) => (
                     <Link
                         key={project.slug}
                         href={`/projects/${project.slug}`}
-                        className="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-[0_20px_45px_rgba(15,23,42,0.4)] transition hover:-translate-y-1 hover:border-violet-400/30"
+                        className="group overflow-hidden border-b border-[#deded7] pb-6 transition hover:border-[#ad4f37]"
                     >
-                        <div className="relative h-44 overflow-hidden">
+                        <div className="relative aspect-[4/3] overflow-hidden bg-[#e7e5de]">
                             {project.image ? (
                                 <Image
                                 loading="eager"
@@ -35,53 +35,42 @@ export default function Projects() {
                                 alt={project.title}
                                 fill
                                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                className="object-cover transition duration-500 group-hover:scale-105"
+                                className="object-cover transition duration-500 group-hover:scale-[1.02]"
                                 />
                             ) : (
                                 <div
-                                className={`flex h-full items-center justify-center bg-gradient-to-r ${project.accent}`}
+                                className="flex h-full items-center justify-center bg-[#e7e5de]"
                                 >
                                     <div className="text-center">
-                                        <div className="text-3xl font-black text-white/90">
-                                            {project.title.charAt(0)}
-                                        </div>
-
-                                        <p className="mt-1 text-xs font-medium uppercase tracking-[0.2em] text-white/70">
-                                            Project
+                                        <p className="px-6 text-center text-sm font-medium uppercase tracking-[0.16em] text-[#656962]">
+                                            {project.category}
                                         </p>
                                     </div>
                                 </div>
                             )}
                         </div>
 
-                        <div className="p-6">
-                            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 text-base font-bold text-white">
-                                {project.title.charAt(0)}
-                            </div>
-
-                            {/* TITLE + YEAR */}
+                        <div className="pt-5">
                             <div className="flex items-start justify-between gap-4">
-                                <h3 className="text-xl font-semibold text-white">
+                                <h3 className="text-lg font-semibold text-[#20231f]">
                                     {project.title}
                                 </h3>
 
-                                <span className="shrink-0 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-medium text-violet-300">
+                                <span className="shrink-0 text-xs text-[#777b74]">
                                     {project.date}
                                 </span>
                             </div>
 
-                            {/* CATEGORY */}
-                            <p className="mt-2 text-sm font-medium text-slate-400">
+                            <p className="mt-2 text-xs font-medium uppercase tracking-[0.1em] text-[#ad4f37]">
                                 {project.category}
                             </p>
 
-                            {/* SUMMARY */}
-                            <p className="mt-3 text-base leading-7 text-slate-300">
+                            <p className="mt-3 text-sm leading-7 text-[#656962]">
                                 {project.summary}
                             </p>
                             
-                            <div className="mt-5 text-sm font-medium text-violet-300">
-                                View project →
+                            <div className="mt-5 text-sm font-medium text-[#20231f]">
+                                View project <span aria-hidden="true">↗</span>
                             </div>
                         </div>
                     </Link>
@@ -90,7 +79,7 @@ export default function Projects() {
             <div className="mt-8 flex justify-center">
                 <Link
                     href="/projects"
-                    className="rounded-full border border-violet-400/30 bg-violet-400/10 px-6 py-3 text-sm font-semibold text-violet-300 transition hover:bg-violet-400/20"
+                    className="border border-[#b8b9b2] px-5 py-3 text-sm font-medium text-[#20231f] transition hover:border-[#ad4f37] hover:text-[#ad4f37]"
                 >
                     View All Projects →
                 </Link>

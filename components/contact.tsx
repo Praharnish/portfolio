@@ -52,33 +52,33 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 mt-16 rounded-[2rem] border border-violet-400/20 bg-gradient-to-r from-violet-500/10 via-slate-900 to-cyan-500/10 px-6 py-10 md:px-10"
+      className="scroll-mt-24 border-t border-[#deded7] py-16 md:py-20"
     >
-      <p className="text-sm font-semibold uppercase tracking-[0.25em] text-violet-200">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ad4f37] sm:text-sm">
         {portfolio.contact.label}
       </p>
 
-      <div className="mt-4 grid gap-8 md:grid-cols-2 md:gap-12">
+      <div className="mt-5 grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <div>
-          <h2 className="max-w-xl text-3xl font-bold tracking-tight text-white md:text-4xl">
+          <h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-[-0.035em] text-[#20231f] md:text-4xl">
             {portfolio.contact.title}
           </h2>
 
-          <p className="mt-3 max-w-xl leading-7 text-slate-300">
+          <p className="mt-3 max-w-xl leading-7 text-[#656962]">
             {portfolio.contact.description}
           </p>
 
-          <p className="mt-6 text-sm text-slate-400">
+          <p className="mt-6 text-sm leading-6 text-[#656962]">
             Have a project, internship opportunity, or question?
             Send me a message using this form.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label
               htmlFor="user_name"
-              className="mb-2 block text-sm font-medium text-slate-200"
+              className="mb-2 block text-sm font-medium text-[#20231f]"
             >
               Your name
             </label>
@@ -90,14 +90,14 @@ export default function Contact() {
               required
               maxLength={100}
               placeholder="Enter your name"
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-violet-400"
+              className="w-full border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
           <div>
             <label
               htmlFor="user_email"
-              className="mb-2 block text-sm font-medium text-slate-200"
+              className="mb-2 block text-sm font-medium text-[#20231f]"
             >
               Your email
             </label>
@@ -109,14 +109,14 @@ export default function Contact() {
               required
               maxLength={254}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-violet-400"
+              className="w-full border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
           <div>
             <label
               htmlFor="subject"
-              className="mb-2 block text-sm font-medium text-slate-200"
+              className="mb-2 block text-sm font-medium text-[#20231f]"
             >
               Subject
             </label>
@@ -127,14 +127,14 @@ export default function Contact() {
               required
               maxLength={150}
               placeholder="What would you like to discuss?"
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-violet-400"
+              className="w-full border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
           <div>
             <label
               htmlFor="message"
-              className="mb-2 block text-sm font-medium text-slate-200"
+              className="mb-2 block text-sm font-medium text-[#20231f]"
             >
               Message
             </label>
@@ -145,14 +145,14 @@ export default function Contact() {
               required
               maxLength={5000}
               placeholder="Write your message..."
-              className="w-full resize-y rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-violet-400"
+              className="w-full resize-y border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center bg-[#ad4f37] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#8f3e2b] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {sending ? "Sending..." : "Send Message"}
           </button>
@@ -161,7 +161,7 @@ export default function Contact() {
             <p
               role="status"
               aria-live="polite"
-              className="text-sm text-slate-200"
+              className="text-sm text-[#555a54]"
             >
               {status}
             </p>
