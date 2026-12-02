@@ -90,7 +90,7 @@ export default function Contact() {
               required
               maxLength={100}
               placeholder="Enter your name"
-              className="w-full border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
+              className="w-full border border-[#c9cac3] rounded-lg bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
@@ -109,7 +109,7 @@ export default function Contact() {
               required
               maxLength={254}
               placeholder="you@example.com"
-              className="w-full border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
+              className="w-full border border-[#c9cac3] rounded-lg bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
@@ -127,7 +127,7 @@ export default function Contact() {
               required
               maxLength={150}
               placeholder="What would you like to discuss?"
-              className="w-full border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
+              className="w-full border border-[#c9cac3] rounded-lg bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
@@ -145,14 +145,14 @@ export default function Contact() {
               required
               maxLength={5000}
               placeholder="Write your message..."
-              className="w-full resize-y border border-[#c9cac3] bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
+              className="w-full resize-y border border-[#c9cac3] rounded-lg bg-transparent px-4 py-3 text-[#20231f] outline-none transition placeholder:text-[#858980] focus:border-[#ad4f37]"
             />
           </div>
 
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex w-full items-center justify-center bg-[#ad4f37] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#8f3e2b] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center bg-[#ad4f37] rounded-lg px-5 py-3 text-sm font-medium text-white transition hover:bg-[#8f3e2b] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {sending ? "Sending..." : "Send Message"}
           </button>

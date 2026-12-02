@@ -20,7 +20,7 @@ export default function Hero() {
                     <div className="mt-8 flex flex-wrap gap-4">
                         <Link
                             href="/projects"
-                            className="inline-flex items-center bg-[#ad4f37] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#8f3e2b]"
+                            className="inline-flex items-center rounded-lg bg-[#ad4f37] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#8f3e2b]"
                         >
                             Explore My Projects
                         </Link>
@@ -52,7 +52,7 @@ export default function Hero() {
 
                 {/* PROFILE IMAGE */}
                 <figure className="order-1 mx-auto w-full max-w-[30rem] lg:order-2 lg:ml-auto">
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#e7e5de]">
+                    <div className="relative aspect-square overflow-hidden rounded-full bg-[#e7e5de]">
                         <Image
                             loading="eager"
                             src={profileImage}

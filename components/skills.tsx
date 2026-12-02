@@ -50,7 +50,7 @@ export default function Skills() {
             >
               <div className="flex items-start gap-4">
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center border"
+                  className="flex h-10 w-10 shrink-0 rounded-lg items-center justify-center border"
                   style={{
                     color: category.accentColor,
                     borderColor: `${category.accentColor}80`,
@@ -81,7 +81,7 @@ export default function Skills() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill.id}
-                    className="border border-[#deded7] px-2.5 py-1 text-xs font-medium text-[#555a54]"
+                    className="border border-[#deded7] rounded-lg px-2.5 py-1 text-xs font-medium text-[#555a54]"
                   >
                     {skill.name}
                   </span>

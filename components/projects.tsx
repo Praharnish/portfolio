@@ -79,7 +79,7 @@ export default function Projects() {
             <div className="mt-8 flex justify-center">
                 <Link
                     href="/projects"
-                    className="border border-[#b8b9b2] px-5 py-3 text-sm font-medium text-[#20231f] transition hover:border-[#ad4f37] hover:text-[#ad4f37]"
+                    className="border border-[#b8b9b2] rounded-lg px-5 py-3 text-sm font-medium text-[#20231f] transition hover:border-[#ad4f37] hover:text-[#ad4f37]"
                 >
                     View All Projects →
                 </Link>

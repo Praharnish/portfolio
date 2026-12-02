@@ -105,7 +105,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
+                className="border border-[#deded7] rounded-lg p-3 transition hover:border-[#ad4f37]"
               >
                 <Image
                 src="/icons/github.svg"
@@ -123,7 +123,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
+                className="border border-[#deded7] rounded-lg p-3 transition hover:border-[#ad4f37]"
               >
 
                 <Image
@@ -140,7 +140,7 @@ export default function Footer() {
               <a
                 href={`mailto:${portfolio.contact.email}`}
                 aria-label="Send email"
-                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
+                className="border border-[#deded7] rounded-lg p-3 transition hover:border-[#ad4f37]"
               >
                 <Image
                 src="/icons/mail.svg"
@@ -157,7 +157,7 @@ export default function Footer() {
                 href="/resume.pdf"
                 download="Harnish-Prajapati-Resume.pdf"
                 aria-label="Download resume"
-                className="border border-[#deded7] p-3 transition hover:border-[#ad4f37]"
+                className="border border-[#deded7] rounded-lg p-3 transition hover:border-[#ad4f37]"
               >
                 <Image
                   src="/icons/resume.svg"

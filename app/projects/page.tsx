@@ -43,7 +43,7 @@ export default function AllProjectsPage() {
                     alt={project.title}
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                    className="object-contain transition duration-500"
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center px-6 text-center text-xs font-medium uppercase tracking-[0.16em] text-[#656962]">
