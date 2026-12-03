@@ -2,7 +2,7 @@
 
 ## Product overview
 
-This repository contains Harnish Prajapati's personal developer portfolio. The site communicates his software development background, current interests, project work, and career direction through a polished dark-themed web experience built with Next.js.
+This repository contains Harnish Prajapati's personal developer portfolio. The site communicates his software development background, current interests, project work, and career direction through a responsive, warm-toned web experience built with Next.js.
 
 ## Product stage
 
@@ -25,7 +25,7 @@ The project is currently in an active portfolio-MVP stage. The site is fully fun
 ## Current user flows
 
 1. A visitor lands on `/` and reads the hero, summary stats, and introduction.
-2. They scan the About, Career, Experience, Skills, and Projects sections.
+2. They scan the About, Career, Skills, and Projects sections.
 3. They click into a project card to view a dedicated case-study page.
 4. They review the technologies, highlights, and any available live-site or repository links.
 5. They use the Contact section to submit a message through EmailJS, or use the email link in the footer.
@@ -33,7 +33,7 @@ The project is currently in an active portfolio-MVP stage. The site is fully fun
 
 ## Current requirements
 
-- Responsive homepage with hero, about, career, experience, skills, projects, goals, contact, and footer sections.
+- Responsive homepage with hero, about, career, skills, projects, goals, contact, and footer sections.
 - In-page navigation between major homepage sections.
 - Sticky header navigation and footer quick links for the homepage sections.
 - A project index at `/projects` containing all project records.
@@ -43,7 +43,7 @@ The project is currently in an active portfolio-MVP stage. The site is fully fun
 - Footer links for GitHub, LinkedIn, email, and the downloadable resume.
 - Privacy-conscious traffic measurement through Vercel Analytics.
 - Reusable component structure and centralized typed data in `data/` and `types/`.
-- Dark visual theme, keyboard-friendly navigation, semantic HTML, and accessible contrast.
+- Warm neutral visual theme, keyboard-accessible controls, semantic HTML, and readable contrast.
 - Lightweight static portfolio without database, authentication, or backend services.
 
 ## Non-functional requirements
@@ -63,7 +63,7 @@ Included in the project today:
 - EmailJS contact form and footer email link
 - GitHub and LinkedIn profile links
 - Downloadable resume at `/resume.pdf`
-- Clean project documentation and architecture references
+- Documentation covering setup, product scope, design, architecture, and coding conventions
 
 ## Out of scope today
 

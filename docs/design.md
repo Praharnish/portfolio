@@ -1,51 +1,50 @@
-# UI/UX Direction
+# UI/UX Design
 
 ## Design intent
 
-The portfolio is designed to make Harnish Prajapati's software direction easy to understand within the first screen. The experience feels professional, focused, and technically credible rather than overly promotional.
+The portfolio presents Harnish Prajapati's software background and work in a clear, professional format. The interface prioritizes readable content, direct navigation, and project evidence over decorative effects.
 
 ## Current visual system
 
-- Dark navy and near-black surfaces
-- Violet, cyan, and subtle amber/orange accent treatments
-- High-contrast typography with strong section hierarchy
-- Rounded cards, translucent borders, and restrained shadowing
-- Responsive grids that adapt cleanly across mobile and desktop layouts
-- Gradient accents used as subtle depth rather than decorative noise
+- Warm off-white page background with charcoal headings and muted gray body text
+- Rust-colored accent for links, labels, buttons, and focus indicators
+- Thin warm-gray borders and restrained surface treatments
+- Geist Sans for primary text and Geist Mono available for monospace text
+- Large, tightly tracked headings with uppercase section labels
+- Responsive grid layouts, generous spacing, and minimal ornamentation
 
 ## Page composition
 
 The homepage is arranged in the following order:
 
-1. Navigation and brand identity
-2. Hero section with summary and profile image
+1. Sticky header with brand and section navigation
+2. Hero section with introduction, project/career links, summary stats, and profile image
 3. About section
-4. Career timeline or experience cards
-5. Skills and technical focus
+4. Career development cards
+5. Skills grouped by category
 6. Featured project cards
-7. Goals and career direction
-8. Contact CTA and footer
+7. Career goals and focus areas
+8. Contact form and footer
 
-The all-projects page follows a browse-first flow: back link, page heading, project count, and full-width project cards with preview imagery or accent fallbacks.
+The homepage shows the first three records from `data/projects.ts`. The all-projects page shows the full catalog, with a back link, heading, project count, and project cards that include preview imagery when available.
 
-Project detail pages follow a focused content flow: back link, category, title, optional project image, overview, key highlights, technology tags, optional live-site CTA, optional repository CTA, and career connection statement.
+Project detail pages follow a focused content flow: back link, category and date, title, optional preview, overview, highlights, technologies, optional live-site and repository links, career connection, and a link to all projects.
 
 ## Typography
 
-The design uses bold, readable headings with generous spacing and section labels that feel technical and modern. Geist fonts are loaded through `app/layout.tsx`, and the global design uses a clear dark-surface layout that supports strong contrast and readable body copy.
+Geist Sans is used for the interface, with a clear hierarchy between large headings, section labels, and body copy. The layout uses generous line-height and spacing to keep longer project descriptions readable.
 
 ## Interaction and accessibility
 
-- Navigation links scroll to major sections on the homepage.
-- The header remains sticky while the footer provides a second set of section links.
-- Project cards and repository links include clear hover treatment and native link behavior.
-- The contact form provides labeled fields, inline status feedback, validation constraints, and a disabled state while a message is sending.
-- The profile image includes meaningful alt text.
-- Footer controls provide GitHub, LinkedIn, email, and resume-download actions with accessible labels.
-- Layouts stay predictable across screen sizes.
-- Semantic headings and accessible contrast are maintained across the interface.
-- External links open in a new tab when needed without reducing link clarity.
+- Header and footer controls scroll to the homepage sections.
+- The header remains sticky; the section navigation is hidden below the small-screen breakpoint.
+- Project cards use native links and provide hover feedback.
+- Contact fields have visible labels, required-field and length constraints, and polite inline submission status; the send button is disabled while sending.
+- The profile image has descriptive alternative text; icon-only social and contact links have accessible labels.
+- Keyboard focus indicators are provided for navigation controls.
+- External social, live-project, and repository links open in a new tab where appropriate.
+- Layouts adapt across screen sizes, with responsive image and content grids.
 
 ## Brand personality
 
-Confident, practical, curious, and career-focused. The writing emphasizes concrete technical capability, project evidence, and learning direction over broad marketing language.
+Practical, curious, and career-focused. Content should emphasize concrete skills, project work, and learning goals without inflated claims.

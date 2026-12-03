@@ -17,18 +17,18 @@ centralized, typed data modules instead of being embedded in page components.
 ## Included features
 
 - Responsive single-page portfolio homepage
-- About, career, experience, skills, projects, goals, and contact sections
+- About, career, skills, projects, goals, and contact sections
 - Dedicated all-projects index at `/projects`
 - Four featured project case studies with dedicated dynamic routes
 - Reusable components and typed content data for maintainability
-- Dark, developer-focused visual design with Tailwind utilities
+- Warm, editorial visual design with Tailwind CSS
 - EmailJS-powered contact form and external repository links
 - Sticky navigation and footer with section links, social profiles, email, and resume download
 - Vercel Analytics integration
 
 ## Stack
 
-- Next.js `16.3.6` with App Router
+- Next.js `16.4.6` with App Router
 - React `19.2.8`
 - TypeScript
 - Tailwind CSS `4`
@@ -100,6 +100,7 @@ maintained in [docs/architecture.md](docs/architecture.md).
 ```text
 portfolio/
 ├── app/
+│   ├── favicon.ico
 │   ├── globals.css
 │   ├── layout.tsx
 │   ├── page.tsx
@@ -111,7 +112,6 @@ portfolio/
 │   ├── about.tsx
 │   ├── career.tsx
 │   ├── contact.tsx
-│   ├── experience.tsx
 │   ├── goals.tsx
 │   ├── hero.tsx
 │   ├── footer.tsx
@@ -122,14 +122,12 @@ portfolio/
 │   ├── portfolio.ts
 │   ├── projects.ts
 │   ├── career.ts
-│   ├── experience.ts
 │   ├── navigation.ts
 │   └── skills.ts
 ├── types/
 │   ├── portfolio.ts
 │   ├── projects.ts
 │   ├── career.ts
-│   ├── experience.ts
 │   ├── navigation.ts
 │   └── skills.ts
 ├── public/
@@ -151,6 +149,7 @@ portfolio/
 ├── package.json
 ├── package-lock.json
 ├── next.config.ts
+├── postcss.config.mjs
 ├── tsconfig.json
 ├── eslint.config.mjs
 └── next-env.d.ts
@@ -162,8 +161,7 @@ Use the following source-of-truth files when updating content:
 
 - Update page-level structure in `app/page.tsx` and `app/projects/[slug]/page.tsx` only when the layout changes.
 - `data/portfolio.ts` — identity, hero, stats, about, goals, and contact content.
-- `data/career.ts` — career-development cards.
-- `data/experience.ts` — employment history and achievements.
+- `data/career.ts` — career-development content.
 - `data/skills.ts` — technology and capability list.
 - `data/projects.ts` — project summaries, details, links, technologies, and highlights.
 - `data/navigation.ts` — shared header and footer section links.
@@ -185,7 +183,7 @@ npm run lint
 npm run build
 ```
 
-The latest recorded application checks completed successfully; run both commands again after application changes before publishing.
+Run both commands after application changes and before publishing.
 
 ### Production build route output
 

@@ -4,7 +4,7 @@
 
 - Keep changes small, readable, and maintainable.
 - Prefer clear names and direct data flow over clever abstractions.
-- Preserve the project’s App Router and Tailwind conventions unless a change has a clear benefit.
+- Preserve the project’s App Router and Tailwind CSS conventions unless a change has a clear benefit.
 - Keep portfolio content specific, professional, and grounded in real work.
 
 ## Project conventions
@@ -19,7 +19,7 @@
 ## Styling rules
 
 - Use Tailwind utility classes for layout and styling.
-- Preserve the dark, high-contrast, developer-focused palette and accent system.
+- Preserve the warm off-white, charcoal, and rust visual palette.
 - Reuse established spacing, borders, radii, and hover treatments before adding new patterns.
 - Keep responsive behavior explicit for mobile, tablet, and desktop layouts.
 
@@ -28,7 +28,7 @@
 - Use semantic headings, sections, navigation, and links.
 - Preserve a logical heading order.
 - Provide meaningful alternative text for images.
-- Maintain readable contrast and visible focus states.
+- Maintain readable contrast and visible focus states, including for keyboard-operated controls.
 - Do not rely on color alone to communicate meaning.
 - Use descriptive link text for repositories, email, and navigation.
 

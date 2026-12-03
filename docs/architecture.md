@@ -2,23 +2,24 @@
 
 ## Project type
 
-This repository is a personal portfolio built with the Next.js App Router. The site is intentionally lightweight and content-focused, with no database, authentication, or backend data layer.
+This repository is a personal portfolio built with the Next.js App Router. It is a content-focused application with no database, authentication system, or custom backend. Portfolio content is stored in typed TypeScript modules and project detail routes are generated from that data.
 
-## Current technical stack
+## Technical stack
 
-- Next.js `16.3.6`
+- Next.js `16.4.6` (App Router)
 - React `19.2.8`
 - TypeScript
 - Tailwind CSS `4`
-- ESLint 9
-- EmailJS Browser
-- Vercel Analytics
+- ESLint `9`
+- `@emailjs/browser` for contact-form submissions
+- `@vercel/analytics` for analytics
 
 ## Repository structure
 
 ```text
 portfolio/
 ├── app/
+│   ├── favicon.ico
 │   ├── globals.css
 │   ├── layout.tsx
 │   ├── page.tsx
@@ -30,7 +31,6 @@ portfolio/
 │   ├── about.tsx
 │   ├── career.tsx
 │   ├── contact.tsx
-│   ├── experience.tsx
 │   ├── goals.tsx
 │   ├── hero.tsx
 │   ├── footer.tsx
@@ -39,14 +39,12 @@ portfolio/
 │   └── skills.tsx
 ├── data/
 │   ├── career.ts
-│   ├── experience.ts
 │   ├── navigation.ts
 │   ├── portfolio.ts
 │   ├── projects.ts
 │   └── skills.ts
 ├── types/
 │   ├── career.ts
-│   ├── experience.ts
 │   ├── navigation.ts
 │   ├── portfolio.ts
 │   ├── projects.ts
@@ -59,108 +57,58 @@ portfolio/
 ├── docs/
 ├── README.md
 ├── package.json
+├── package-lock.json
 ├── next.config.ts
+├── postcss.config.mjs
 ├── tsconfig.json
 ├── eslint.config.mjs
-├── next-env.d.ts
-└── package-lock.json
+└── next-env.d.ts
 ```
 
 ## Application architecture
 
-- `app/layout.tsx` loads the Geist fonts, global metadata, and base HTML structure.
-- `app/page.tsx` assembles the homepage by composing the portfolio sections.
-- `app/projects/page.tsx` renders the complete project index from the shared project data.
-- `app/projects/[slug]/page.tsx` resolves a slug against the project data and renders a project detail page.
-- `components/` contains the reusable homepage sections, sticky navigation, contact form, and footer.
-- `data/` stores content used in the application, including portfolio data and project records.
-- `data/navigation.ts` is the shared navigation model used by the header and footer.
-- `types/` defines the TypeScript models used to structure the content.
-- `public/` stores static assets, including the profile image, resume, social
-  icons, and project previews.
+- `app/layout.tsx` sets the document metadata and language, loads Geist fonts, and mounts Vercel Analytics.
+- `app/page.tsx` composes the homepage sections in display order.
+- `app/projects/page.tsx` renders the full project catalog.
+- `app/projects/[slug]/page.tsx` looks up project records by slug and renders the detail page or an in-page not-found message.
+- `components/` contains the homepage sections, navigation, contact form, and footer.
+- `data/` contains the portfolio copy, career-development content, skills, navigation links, and project records.
+- `types/` defines the TypeScript shapes for the shared content.
+- `public/` contains the profile image, resume, social icons, and available project previews.
+- `app/globals.css` defines the warm neutral color tokens and global styles; Tailwind CSS utilities provide most component styling.
 
 ## Routing and rendering
 
 - `/` renders the main portfolio homepage.
-- `/projects` renders every project record in a dedicated index.
-- `/projects/[slug]` renders a detail page for each encoded project.
-- Unknown slugs fall back to a user-friendly `Project Not Found` state and a return link.
-- The homepage, project index, and fallback route are statically prerendered.
-- Project detail pages use `generateStaticParams` and are statically generated for every project record.
-- Rendering is server-driven with no API layer or client-side database dependency.
-- The contact form is a client component that submits to EmailJS using public environment variables.
-- Vercel Analytics is mounted in the root layout.
+- `/projects` renders every record in `data/projects.ts`.
+- `/projects/[slug]` renders a detail page for each project slug.
+- `generateStaticParams` derives the project detail routes from `data/projects.ts`, so adding a project record adds a generated route.
+- An unknown slug renders a project-specific not-found message and a link back to the project list.
+- The pages are server-rendered/static-generated; the navbar, skills display, contact form, and footer use client-side behavior where needed.
+- The contact form submits directly to EmailJS using the three `NEXT_PUBLIC_EMAILJS_*` variables; there is no application API route.
+- Vercel Analytics is included by the root layout.
 
 ## Content architecture
 
-The portfolio uses a centralized content model that keeps copy and project records organized:
+Content is kept separate from page presentation:
 
-- `data/portfolio.ts` contains the profile, hero text, stats, and contact details.
-- `data/projects.ts` stores the featured project list, descriptions, repositories, highlights, and technologies.
-- `data/career.ts`, `data/experience.ts`, and `data/skills.ts` store the career, work-history, and skills content.
-- `data/navigation.ts` stores the shared section links rendered by the header and footer.
-- `components/` render the content rather than owning the copy directly.
-- `types/` enforce structure across the portfolio and project models.
-- `public/projects/` stores optional preview images; records without an image
-  render an accent-gradient fallback.
+- `data/portfolio.ts` contains hero, about, goals, and contact content.
+- `data/career.ts` contains career-development cards, including education and professional background.
+- `data/skills.ts` contains technology categories and skills.
+- `data/projects.ts` contains project summaries, detailed descriptions, links, technologies, and highlights.
+- `data/navigation.ts` provides the section links shared by the navbar and footer.
+- Matching models in `types/` keep the content structures explicit.
+- Project previews are optional. A project without an image displays its category in a neutral placeholder.
 
-This keeps updates simple and reduces risk of layout drift when content changes.
-
-## Build output and route map
-
-The current production build reports these route categories:
-
-```text
-○  (Static) prerendered as static content
-●  (SSG)     prerendered as static HTML (uses generateStaticParams)
-```
-
-The four current project slugs are emitted as static detail pages:
-
-- `/projects/my-portfolio`
-- `/projects/interactive-recipe-book-v2`
-- `/projects/enterprise-web-api-suite`
-- `/projects/super-mario-bros`
-
-### Route map
-
-| Route | Build type | What it represents |
-| --- | --- | --- |
-| `/` | `○ Static` | Main portfolio homepage |
-| `/_not-found` | `○ Static` | Fallback page for unknown routes |
-| `/projects` | `○ Static` | Index of every project record |
-| `/projects/my-portfolio` | `● SSG` | Generated project detail page |
-| `/projects/interactive-recipe-book-v2` | `● SSG` | Generated project detail page |
-| `/projects/enterprise-web-api-suite` | `● SSG` | Generated project detail page |
-| `/projects/super-mario-bros` | `● SSG` | Generated project detail page |
-
-```text
-Portfolio
-├── /                              ○ Static
-├── /_not-found                    ○ Static
-├── /projects                      ○ Static
-└── /projects/[slug]               ● SSG
-    ├── /projects/my-portfolio
-    ├── /projects/interactive-recipe-book-v2
-    ├── /projects/enterprise-web-api-suite
-    └── /projects/super-mario-bros
-```
-
-- `○ Static` means the page is prerendered as static content.
-- `● SSG` means the dynamic route is statically generated at build time using
-  `generateStaticParams`.
-- `/projects/[slug]` is the dynamic route template; each listed slug is
-  generated from a record in `data/projects.ts`.
+Update the data modules for copy or project changes; update components and routes when presentation or behavior changes.
 
 ## Styling approach
 
-Tailwind utility classes drive the UI while a small global stylesheet handles the dark base theme, smooth scrolling, and root styling. The visual language uses a deep navy palette, violet and cyan accents, layered surfaces, soft glows, and strong typographic hierarchy.
+Tailwind CSS utility classes provide the component layout and styling. Global styles define a warm off-white background, charcoal text, muted neutral text, rust accent, subtle separators, and smooth scrolling. Geist Sans and Geist Mono are loaded through `next/font/google` in the root layout.
 
 ## Extension points
 
-The project is already structured for easy expansion:
-
-- Add new project entries in `data/projects.ts` to create another portfolio case study.
-- Extend `data/portfolio.ts` for new profile details or content updates.
-- Reuse components when additional sections are needed.
-- Add a real CMS or backend only when the portfolio needs dynamic content or remote data management.
+- Add project records to `data/projects.ts`; the project index and generated detail routes consume the shared list.
+- Update `data/portfolio.ts`, `data/career.ts`, or `data/skills.ts` when corresponding copy changes.
+- Add or change homepage sections by updating `app/page.tsx` and the relevant component.
+- Introduce a CMS or backend only if the portfolio needs remote or frequently edited content.
