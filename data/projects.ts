@@ -50,6 +50,58 @@ export const projects: Project[] = [
     },
   },
   
+  // CampusConnect
+  {
+    slug: "campusconnect",
+    title: "Campus Connect",
+    category: "Mobile Application",
+    date: "Nov 2026 - Present",
+
+    website: null,
+    repository: "https://github.com/jh2-27/INFT3101-01-Group14",
+
+    image: null,
+    accent: "from-amber-500 to-orange-500",
+
+    summary: "A student-focused mobile app for discovering campus activities, organizing meetups, and connecting with other students.",
+
+    description: [
+      "Built with Flutter and Firebase, CampusConnect helps students find and organize informal activities around campus.",
+
+      "Students can browse, search, and filter activities, create events at active campus facilities, and join or leave activities.",
+
+      "The app includes student profiles, username-based friend discovery, friend requests, event invitations, and an in-app notification inbox.",
+
+      "Firebase Authentication and Cloud Firestore support sign-in and live app data, with Firestore Security Rules controlling access to student and social information.",
+    ],
+
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "Shared Preferences",
+      "shadcn_ui",
+    ],
+
+    highlights: [
+      "Email and password authentication",
+      "Student profile onboarding",
+      "Campus activity search and filters",
+      "Create, join, and manage activities",
+      "Campus facility directory",
+      "Friend discovery and requests",
+      "Event invitations and notification inbox",
+      "Firestore access rules",
+      "Light, dark, and system themes",
+    ],
+
+    careerConnection: {
+      title: "Mobile and cloud-backed application development",
+      description: "CampusConnect demonstrates experience building a multi-feature Flutter application backed by Firebase services. Its real-time activity and social workflows connect typed models, UI screens, services, repositories, Firestore transactions, and security rules, while locally saved display preferences provide a personalized experience.",
+    },
+  },
+
   // Interactive Recipe Book V2
   {
     slug: "interactive-recipe-book-v2",
